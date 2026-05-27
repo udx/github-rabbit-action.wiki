@@ -1,4 +1,3 @@
-# AWS CloudFront Distribution
 
 Creates an AWS CloudFront distribution for a Rabbit-backed service.
 
