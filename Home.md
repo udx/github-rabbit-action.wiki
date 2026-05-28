@@ -1,3 +1,3 @@
-Rabbit Automation Action module references are generated from approved public docs in the private R2A module catalog.
+Configuration references for Rabbit Automation Action modules.
 
 [Browse modules](Modules)
