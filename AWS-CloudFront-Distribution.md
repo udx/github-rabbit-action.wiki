@@ -33,6 +33,9 @@ Use this module when a site needs CloudFront in front of one or more origins, op
 - `web_acl_name` takes precedence over `web_acl_id` when both are set.
 - Use `cache_policy_id` and `origin_request_policy_id` for existing or AWS-managed policies.
 - Use `cache_policy_name` and `origin_request_policy_name` only for policies created in the same config under `cache_policies` and `origin_request_policies`.
+- Response headers policy attachment supports `response_headers_policy_name` and `response_headers_policy_id`.
+- When `response_headers_policy_name` is set, the module resolves and uses that policy; if empty, it falls back to `response_headers_policy_id`.
+- Set `disable_response_headers_policy: true` to skip attaching any response headers policy to all behaviors.
 - Ordered cache behaviors are sorted by `order`; lower numbers run first.
 - Set `enabled: false` on an ordered cache behavior to exclude it from the generated distribution.
 - Lambda@Edge associations are enabled by default when a function ARN is present. Set `lambda_enabled: false` on a behavior association to disable it.
@@ -110,6 +113,7 @@ services:
         # Use cache_policy_id/origin_request_policy_id for existing or AWS-managed policies.
         cache_policy_name: "site-cache-policy"
         origin_request_policy_name: "site-origin-request-policy"
+        response_headers_policy_name: "my-response-headers-policy"
 
       logging_s3:
         bucket: "cloudfront-logs.example.com"
@@ -155,6 +159,7 @@ configurations:
   origin_groups: {}
   default_cache_behavior: {}
   cache_behaviors: {}
+  disable_response_headers_policy: false
   lambda_function_associations: {}
   cloudfront_function_associations: {}
   custom_error_responses: {}
