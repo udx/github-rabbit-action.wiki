@@ -55,7 +55,6 @@ services:
 | `apm_entity_guid` | NewRelic entity GUID of the APM application (null if `configure_app_settings` is false). |
 | `apm_alert_policy_id` | ID of the APM alert policy (null if APM is disabled). |
 | `browser_application_id` | NewRelic application ID of the Browser app (null if Browser is disabled). |
-| `browser_application_guid` | NewRelic entity GUID of the Browser app (null if Browser is disabled). |
 | `browser_js_config` | JavaScript snippet for Browser monitoring (sensitive, null if Browser is disabled). |
 | `browser_alert_policy_id` | ID of the Browser alert policy (null if Browser is disabled). |
 | `slack_destination_id` | ID of the Slack notification destination (null if Slack is disabled). |
