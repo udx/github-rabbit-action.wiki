@@ -180,7 +180,7 @@ configurations:
 | `enabled` | boolean | Yes | Enables or disables the CloudFront distribution. |
 | `is_ipv6_enabled` | boolean | Yes | Enables IPv6 support for the distribution. |
 | `comment` | string | Yes | CloudFront distribution comment. |
-| `default_root_object` | string | Yes | Default object returned by CloudFront for root requests. |
+| `default_root_object` | string | Yes | Default object returned by CloudFront for root requests. Use an empty string to clear the CloudFront default root object. |
 | `price_class` | string | Yes | CloudFront price class, such as `PriceClass_100`, `PriceClass_200`, or `PriceClass_All`. |
 | `aliases` | array[string] | Yes | Alternate domain names for the distribution. |
 | `acm_certificate_arn` | string | Required for custom aliases | ACM certificate ARN used by the viewer certificate. Custom alias certificates must be in `us-east-1`. |
