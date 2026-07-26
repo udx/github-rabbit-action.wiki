@@ -8,13 +8,17 @@ Configuration references available for Rabbit Automation Action.
 - [AWS CloudFront Response Headers Policy](AWS-CloudFront-Response-Headers-Policy) - Creates an AWS CloudFront Response Headers Policy for attaching reusable response header settings to CloudFront cache behaviors.
 - [AWS Route53 DNS](AWS-Route53-DNS) - Manages Route53 hosted zones, DNS records, and optional domain registration.
 - [AWS WAF](AWS-WAF) - Creates an AWS WAFv2 Web ACL with managed rules, custom rule groups, and custom rules.
+- [GCP Cloud Run](GCP-Cloud-Run) - Creates a Cloud Run v2 service with scaling, secrets, and invoker IAM.
+- [GCP Firestore Database (`gcp-firestore`)](GCP-Firestore-Database-gcp-firestore) - Creates a Firestore database - including **Enterprise edition with the
 - [GCP GKE Cluster](GCP-GKE-Cluster) - Creates a GKE cluster with configurable networking, maintenance windows, and security settings.
 - [GCP GKE Node Pool](GCP-GKE-Node-Pool) - Creates a GKE node pool with configurable machine types, autoscaling, and security settings.
 - [GCP IAM](GCP-IAM) - Grants a single IAM role to a member on a GCP project.
 - [GCP Monitoring](GCP-Monitoring) - Creates GCP monitoring alert policies and notification channels for a project.
 - [GCP Networking](GCP-Networking) - Creates a VPC network with subnets, firewall rules, Cloud NAT, and VPC peering for a GKE cluster.
 - [GCP PostgreSQL Instance](GCP-PostgreSQL-Instance) - Creates a Cloud SQL PostgreSQL instance with databases, users, and secrets.
+- [GCP Pub/Sub](GCP-PubSub) - Creates a Pub/Sub topic with push and pull subscriptions.
 - [GCP Secret Manager](GCP-Secret-Manager) - Creates a GCP Secret Manager secret with an optional IAM binding for service account access.
+- [GCP Service Account](GCP-Service-Account) - Creates GCP service accounts with role bindings and custom roles.
 - [GCP SQL Instance](GCP-SQL-Instance) - Creates a Cloud SQL MySQL instance with databases, users, and secrets.
 - [GCP Static IP](GCP-Static-IP) - Creates regional and global static IP addresses in GCP.
 - [GCP Storage](GCP-Storage) - Creates a Google Cloud Storage bucket with configurable lifecycle rules and versioning.
