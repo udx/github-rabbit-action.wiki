@@ -1,5 +1,4 @@
 
-
 Creates a VPC network with subnets, firewall rules, Cloud NAT, and VPC peering for a GKE cluster.
 
 Use this module when the Rabbit platform needs a dedicated VPC with private networking, NAT egress, and firewall rules before provisioning a GKE cluster.
@@ -8,7 +7,7 @@ Use this module when the Rabbit platform needs a dedicated VPC with private netw
 
 - VPC network creation.
 - Subnet with configurable CIDR and private Google access.
-- Firewall rules with per-rule protocol, port, and source range settings.
+- Firewall rules with allow/deny actions, INGRESS/EGRESS direction, priorities, network tags, and service-account-based filtering.
 - Cloud Router and Cloud NAT for egress from private nodes.
 - Reserved regional static IP for load balancing.
 - Global internal address for VPC peering (used by Cloud SQL private IP).
@@ -88,6 +87,20 @@ configurations:
       protocol: "tcp"
       ports: ["80", "8080"]
       source_ranges: ["0.0.0.0/0"]
+    rule2:
+      name: "deny-telnet-egress"
+      action: "deny"
+      direction: "EGRESS"
+      protocol: "tcp"
+      ports: ["23"]
+      destination_ranges: ["0.0.0.0/0"]
+      priority: 900
+    rule3:
+      name: "allow-app-to-db"
+      protocol: "tcp"
+      ports: ["5432"]
+      source_service_accounts: ["app@my-project.iam.gserviceaccount.com"]
+      target_service_accounts: ["db@my-project.iam.gserviceaccount.com"]
 ```
 
 ### Top-Level Fields
@@ -125,7 +138,21 @@ configurations:
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `name` | string | Yes | Firewall rule name suffix. |
-| `protocol` | string | Yes | Network protocol, such as `tcp` or `udp`. |
-| `ports` | array[string] | Yes | Allowed ports. |
-| `source_ranges` | array[string] | Yes | Source CIDR ranges. |
+| `name` | string | Yes | Firewall rule name suffix. The full name is `cluster-<cluster_name>-<name>-<key>`. |
+| `protocol` | string | Yes | Network protocol: `tcp`, `udp`, `icmp`, `esp`, `ah`, `sctp`, or `all`. |
+| `ports` | array[string] | No | Ports the rule applies to. Omit for protocols without ports (for example `icmp`); defaults to all ports. |
+| `action` | string | No | `allow` or `deny`. Defaults to `allow`. |
+| `direction` | string | No | `INGRESS` or `EGRESS`. Defaults to `INGRESS`. |
+| `priority` | number | No | Rule priority, `0`–`65535`. Lower numbers take precedence. Defaults to `1000`. |
+| `description` | string | No | Free-form rule description. |
+| `disabled` | boolean | No | Create the rule but leave it disabled. Defaults to `false`. |
+| `source_ranges` | array[string] | INGRESS* | Source CIDR ranges. INGRESS rules only. |
+| `source_tags` | array[string] | INGRESS* | Source network tags. INGRESS rules only. |
+| `source_service_accounts` | array[string] | INGRESS* | Source service account emails. INGRESS rules only. |
+| `destination_ranges` | array[string] | EGRESS | Destination CIDR ranges. Required for EGRESS rules. |
+| `target_tags` | array[string] | No | Network tags of instances the rule applies to. Defaults to all instances in the network. |
+| `target_service_accounts` | array[string] | No | Service accounts of instances the rule applies to. Defaults to all instances in the network. |
+
+\* INGRESS rules require at least one of `source_ranges`, `source_tags`, or `source_service_accounts`.
+
+Validation is enforced at plan time: invalid `action`, `direction`, or `priority` values fail the plan, EGRESS rules cannot use source filters and must set `destination_ranges`, and service-account-based filters cannot be combined with tag-based filters (a GCP restriction).
