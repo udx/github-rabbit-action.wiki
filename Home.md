@@ -1,3 +1,4 @@
-Configuration references for Rabbit Automation Action modules.
+Rabbit Automation Action deploys infrastructure from repository-owned Rabbit configuration.
 
-[Browse modules](Modules)
+- [Deployment architecture and rollout](Deployment-Architecture)
+- [Browse modules](Modules)
