@@ -27,6 +27,8 @@
 - [GCP Storage](GCP-Storage)
 - [Ghost Inspector Sync](Ghost-Inspector-Sync)
 - [K8s Access](K8s-Access)
+- [K8s ARC Controller](K8s-ARC-Controller)
+- [K8s ARC Runner](K8s-ARC-Runner)
 - [K8s ConfigMap](K8s-ConfigMap)
 - [K8s Deployment](K8s-Deployment)
 - [K8s HPA](K8s-HPA)

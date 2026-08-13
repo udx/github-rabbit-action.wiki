@@ -24,6 +24,8 @@ Configuration references available for Rabbit Automation Action.
 - [GCP Storage](GCP-Storage) - Creates a Google Cloud Storage bucket with configurable lifecycle rules and versioning.
 - [Ghost Inspector Sync](Ghost-Inspector-Sync) - Syncs Ghost Inspector test suites, tests, and variables from Rabbit configuration.
 - [K8s Access](K8s-Access) - Provisions a Kubernetes namespace with service account, RBAC, CRD discovery, and kubeconfig stored in Secret Manager.
+- [K8s ARC Controller](K8s-ARC-Controller) - Installs GitHub's Actions Runner Controller into the Rabbit cluster.
+- [K8s ARC Runner](K8s-ARC-Runner) - Deploys a per-tenant GitHub Actions runner scale set into the Rabbit cluster via Actions Runner Controller.
 - [K8s ConfigMap](K8s-ConfigMap) - Creates a Kubernetes ConfigMap from a native manifest definition.
 - [K8s Deployment](K8s-Deployment) - Creates a Kubernetes Deployment from a native manifest definition.
 - [K8s HPA](K8s-HPA) - Creates a Kubernetes HorizontalPodAutoscaler from a native manifest definition.
