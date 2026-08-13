@@ -49,6 +49,7 @@ services:
 
 | Output | Description |
 | --- | --- |
+| `resolved_suite_id` | Ghost Inspector suite ID used for the sync, whether configured directly or resolved by the module. |
 | `synced_test_ids` | List of Ghost Inspector test IDs that were synced. |
 | `test_count` | Number of tests configured for sync. |
 | `synced_variable_names` | Names of suite variables managed by this module. |
