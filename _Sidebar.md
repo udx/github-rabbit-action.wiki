@@ -11,6 +11,7 @@
 - [AWS CloudFront Response Headers Policy](AWS-CloudFront-Response-Headers-Policy)
 - [AWS Route53 DNS](AWS-Route53-DNS)
 - [AWS WAF](AWS-WAF)
+- [Elasticsearch](Elasticsearch)
 - [GCP Cloud Run](GCP-Cloud-Run)
 - [GCP Firestore Database (`gcp-firestore`)](GCP-Firestore-Database-gcp-firestore)
 - [GCP GKE Cluster](GCP-GKE-Cluster)

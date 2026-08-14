@@ -8,6 +8,7 @@ Configuration references available for Rabbit Automation Action.
 - [AWS CloudFront Response Headers Policy](AWS-CloudFront-Response-Headers-Policy) - Creates an AWS CloudFront Response Headers Policy for attaching reusable response header settings to CloudFront cache behaviors.
 - [AWS Route53 DNS](AWS-Route53-DNS) - Manages Route53 hosted zones, DNS records, and optional domain registration.
 - [AWS WAF](AWS-WAF) - Creates an AWS WAFv2 Web ACL with managed rules, custom rule groups, and custom rules.
+- [Elasticsearch](Elasticsearch) - Provisions a managed Elasticsearch cluster and declares its schema - indices, aliases, index templates - plus least-privilege API keys for each consumer, all from one service entry.
 - [GCP Cloud Run](GCP-Cloud-Run) - Creates a Cloud Run v2 service with scaling, secrets, and invoker IAM.
 - [GCP Firestore Database (`gcp-firestore`)](GCP-Firestore-Database-gcp-firestore) - Creates a Firestore database - including **Enterprise edition with the
 - [GCP GKE Cluster](GCP-GKE-Cluster) - Creates a GKE cluster with configurable networking, maintenance windows, and security settings.
