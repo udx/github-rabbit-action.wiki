@@ -10,6 +10,7 @@ Configuration references available for Rabbit Automation Action.
 - [AWS WAF](AWS-WAF) - Creates an AWS WAFv2 Web ACL with managed rules, custom rule groups, and custom rules.
 - [Elasticsearch](Elasticsearch) - Provisions a managed Elasticsearch cluster and declares its schema - indices, aliases, index templates - plus least-privilege API keys for each consumer, all from one service entry.
 - [GCP Cloud Run](GCP-Cloud-Run) - Creates a Cloud Run v2 service with scaling, secrets, and invoker IAM.
+- [GCP Firebase Realtime Database (`gcp-firebase-rtdb`)](GCP-Firebase-Realtime-Database-gcp-firebase-rtdb) - Creates Firebase Realtime Database instances in a GCP project. Supports
 - [GCP Firestore Database (`gcp-firestore`)](GCP-Firestore-Database-gcp-firestore) - Creates a Firestore database - including **Enterprise edition with the
 - [GCP GKE Cluster](GCP-GKE-Cluster) - Creates a GKE cluster with configurable networking, maintenance windows, and security settings.
 - [GCP GKE Node Pool](GCP-GKE-Node-Pool) - Creates a GKE node pool with configurable machine types, autoscaling, and security settings.

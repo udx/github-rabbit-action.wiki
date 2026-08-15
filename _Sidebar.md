@@ -13,6 +13,7 @@
 - [AWS WAF](AWS-WAF)
 - [Elasticsearch](Elasticsearch)
 - [GCP Cloud Run](GCP-Cloud-Run)
+- [GCP Firebase Realtime Database (`gcp-firebase-rtdb`)](GCP-Firebase-Realtime-Database-gcp-firebase-rtdb)
 - [GCP Firestore Database (`gcp-firestore`)](GCP-Firestore-Database-gcp-firestore)
 - [GCP GKE Cluster](GCP-GKE-Cluster)
 - [GCP GKE Node Pool](GCP-GKE-Node-Pool)
