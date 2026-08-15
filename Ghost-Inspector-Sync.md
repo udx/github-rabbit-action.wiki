@@ -11,7 +11,7 @@ Use this module when a Rabbit service needs automated browser testing managed th
 - Suite schedule configuration.
 - Suite variable management (including private variables).
 - Test import with steps on first apply.
-- Test metadata updates on subsequent applies.
+- Test metadata updates on subsequent applies, with opt-in managed-step replacement.
 - Test defaults inherited by all tests.
 
 ## Prerequisites
@@ -24,7 +24,8 @@ Use this module when a Rabbit service needs automated browser testing managed th
 - `gi_api_key` is resolved by R2A from a GCP Secret Manager path before Terraform runs.
 - When `suite_id` is empty, the module finds or creates a folder with `folder_name` and a suite with `suite_name` inside it.
 - `variables` replaces the suite's entire variable set on each apply. Omit to leave variables unmanaged.
-- Test steps are only imported on the first apply. The Ghost Inspector API does not support step updates, so only metadata is updated on subsequent applies.
+- Test steps are only imported on the first apply by default. The Ghost Inspector API does not support updating steps in place, so only metadata is updated on subsequent applies.
+- Set `replace_steps_on_change: true` on an individual test with at least one declared `steps` entry to compare its managed steps with the existing test. When they differ, R2A exports the current test, overlays the manifest-managed fields and steps, then deletes and re-imports one replacement after the export and delete succeed. If that replacement import fails, R2A makes one best-effort import of the exported definition to restore the deleted test before failing the apply. This preserves Ghost Inspector settings not modeled by R2A, such as notifications, data sources, schedules, and viewport settings. The replacement receives a new Ghost Inspector test ID; historical results stay with the removed test and are not carried forward. See Ghost Inspector's [test API](https://docs.ghostinspector.com/public-api/tests/) for the update and delete operations.
 - `test_defaults` are shallow-merged into every test definition; test-level values take precedence.
 
 ## Minimal Example
@@ -43,6 +44,11 @@ services:
         homepage:
           name: "Homepage loads"
           startUrl: "https://example.com/"
+          replace_steps_on_change: true
+          steps:
+            - command: "open"
+              target: ""
+              value: "/"
 ```
 
 ## Outputs
@@ -88,3 +94,4 @@ configurations:
 | `variables` | map | No | Suite variables. Values can be strings or objects with `value` and `private: true`. |
 | `test_defaults` | map | No | Default settings inherited by all tests. |
 | `tests` | map[test] | No | Map of test definitions keyed by logical slug. |
+| `tests.<slug>.replace_steps_on_change` | boolean | No | When `true`, replace an existing test only if its managed steps differ. Defaults to `false`. Replacement creates a new test ID and does not retain the removed test's history. |
