@@ -6,6 +6,7 @@ Use this module once per cluster; it is the control plane for every per-tenant r
 ## Supported Features
 
 - Official `gha-runner-scale-set-controller` Helm chart from GitHub's OCI registry.
+- Restricted controller pod security context (seccomp, non-root, no privilege escalation, all capabilities dropped).
 - Dedicated `arc-systems` namespace, isolated from runner namespaces.
 - Configurable chart version and log level.
 - Atomic and wait-for-ready deployment.

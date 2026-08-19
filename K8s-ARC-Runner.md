@@ -6,6 +6,7 @@ Use this module when a repository's workflows need to run inside the Rabbit comp
 ## Supported Features
 
 - Repo-scoped runner scale set (`runs-on: <runner_name>`) via the official `gha-runner-scale-set` Helm chart.
+- Restricted listener pod security context (seccomp, non-root, no privilege escalation, all capabilities dropped).
 - Dedicated namespace per tenant with ResourceQuota isolation.
 - Workload Identity: KSA bound to a new minimal GSA in the client project.
 - Granular, reviewable Secret Manager access grants (empty by default).
