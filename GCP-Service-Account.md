@@ -10,6 +10,7 @@ Use this module when a Rabbit service needs dedicated identities - runtime servi
 - Project role bindings per account, including custom role references (`custom:` prefix).
 - Custom role definitions with explicit permission lists.
 - IAM bindings on the service account itself, such as `workloadIdentityUser` for GitHub Actions WIF.
+- Adopt pre-existing service accounts (`create: false` + `service_account_email`) to manage their bindings without recreating the account.
 
 ## Prerequisites
 
@@ -20,6 +21,7 @@ Use this module when a Rabbit service needs dedicated identities - runtime servi
 
 - Service account keys are intentionally not supported; use Workload Identity Federation for external authentication.
 - `project_roles` entries prefixed with `custom:` reference a key in the `custom_roles` map and resolve to `projects/<project>/roles/<role_id>`. Custom roles are created before any bindings that reference them.
+- `create: false` adopts a pre-existing SA: the module manages its `project_roles` and `iam_bindings` but never creates, modifies, or destroys the account. `service_account_email` is required when `create` is false.
 - Deleted service account names cannot be reused for 30 days; deleted custom role IDs cannot be reused for 7 days.
 - Bindings use `google_project_iam_member` (additive, non-authoritative) - existing bindings on the same role are not disturbed.
 
@@ -50,11 +52,13 @@ services:
 
 ```yaml
 configurations:
-  # Map of service accounts to create. Keys are stable identifiers used
-  # in state addressing and outputs; renaming a key recreates the account.
+  # Map of service accounts to create or adopt. Keys are stable identifiers
+  # used in state addressing and outputs; renaming a key recreates the account.
   service_accounts:
     <key>:
-      account_id: ""            # Required. 6-30 chars, becomes <account_id>@<project>.iam.gserviceaccount.com
+      account_id: ""            # Required when create is true. 6-30 chars.
+      create: true              # Optional. Set false to adopt a pre-existing SA.
+      service_account_email: "" # Required when create is false.
       display_name: ""          # Optional. Defaults to account_id.
       description: ""           # Optional. Defaults to "Managed by Rabbit".
       disabled: false           # Optional. Disable the account without deleting it.
