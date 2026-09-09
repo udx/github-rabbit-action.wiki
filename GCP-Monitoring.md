@@ -136,3 +136,5 @@ configurations:
 | `team` | string | Conditional | Slack workspace name. Required when `type` is `slack`. |
 | `auth_token` | string | Conditional | Slack auth token. Required when `type` is `slack`. |
 | `groups` | string | Yes | Group identifier for routing alerts. |
+
+Removing a channel from `notification_channels` deletes it on the next apply, even while alert policies still list it: the Monitoring API detaches the channel from those policies as part of the delete, and the policies are then updated to the configured channel list in the same run.
