@@ -9,6 +9,7 @@ Use this module when a tenant needs search as platform infrastructure instead of
 - AWS OpenSearch provisioning (`provider: aws-opensearch`) with fine-grained access control, a generated master password vaulted to Secret Manager, encryption at rest and in transit, a business-level `size` that maps to instance classes (`vendor.aws.instance_type` overrides), and an optional source-IP allowlist (`vendor.aws.allowed_cidrs`).
 - Vendor-neutral schema layer: index templates, indices, aliases, and mappings (written as YAML, applied to whatever endpoint the cluster layer produced).
 - On elasticcloud, per-consumer security roles and scoped API keys; the `elastic` superuser is vaulted for break-glass only. On aws-opensearch, `access` is rejected at plan time (OpenSearch has no API-key API); consumers use the vaulted master credential or IAM/SigV4.
+- `access.<consumer>.view_index_metadata` is supported on elasticcloud to grant the Elasticsearch `view_index_metadata` index privilege separately from `read` / `write` (useful for clients that need mappings/field caps but not full read).
 - Consumer credentials written to the tenant GCP project under stable names (`<PREFIX>_ENDPOINT`, `<PREFIX>_CLOUD_ID`, `<PREFIX>_<CONSUMER>_API_KEY`, `<PREFIX>_SUPERUSER_PASSWORD`) so a `k8s-configmap` entry survives a vendor switch unchanged.
 - Index deletion protection on by default: plans that would destroy an index fail unless `deletion_protection: false` is set explicitly.
 
@@ -43,6 +44,7 @@ configurations:
     explorer:
       read: ['leads.read', 'projects.read']
       write: ['leads.write']
+      view_index_metadata: ['leads.*', 'projects.*']
 ```
 
 Produces `ES_UDX_DEV_SEARCH_STAGING_ENDPOINT`, `ES_UDX_DEV_SEARCH_STAGING_CLOUD_ID`, and `ES_UDX_DEV_SEARCH_STAGING_EXPLORER_API_KEY` in `udx-dev-project`.
