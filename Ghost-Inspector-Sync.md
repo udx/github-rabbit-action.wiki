@@ -10,6 +10,7 @@ The sync engine is the [udx/ghostinspector](https://github.com/udx/terraform-pro
 
 - Suite adoption by configured `suite_id`, or find-or-create by folder and suite name.
 - Suite-level options (browser, region, timing) as default test settings.
+- Suite concurrency cap (`maxConcurrentTests`) and screenshot capture control (`screenshotTarget`, `screenshotExclusions`; the screenshot keys also work per test).
 - Suite schedule configuration (write-only, see notes).
 - Suite variable management (including private variables).
 - Test adoption by name on first apply, no import runs needed.
@@ -94,7 +95,10 @@ configurations:
 | `folder_name` | string | Conditional | Folder name to find or create. Required when `suite_id` is empty. |
 | `suite_name` | string | Yes | Suite name; names the suite resource and is used for find-or-create when `suite_id` is empty. |
 | `description` | string | No | Suite description (write-only). |
-| `options` | map | No | Suite default test settings overrides. Keys are validated against the supported settings surface; unknown keys fail the apply with an explicit error (the previous engine passed any key through). |
+| `options` | map | No | Suite default test settings overrides. Keys are validated against the supported settings surface; unknown keys fail the apply with an explicit error (the previous engine passed any key through). Supported keys: `browser`, `region`, `userAgent`, `geolocation`, `maxWaitDelay`, `maxAjaxDelay`, `globalStepDelay`, `finalDelay`, `autoRetry`, `screenshotCompareEnabled`, `screenshotCompareThreshold`, `screenshotTarget`, `screenshotExclusions`, `failOnJavaScriptError`, `maxConcurrentTests`. |
+| `options.maxConcurrentTests` | number | No | Suite-level cap on parallel test execution; `0` is unlimited. Must be `>= 0`. Suite-level only (also accepted in `test_defaults`, where it applies to the suite, not per test). |
+| `options.screenshotTarget` | string | No | CSS or XPath selector; the final screenshot captures only that element instead of the whole page. Empty string explicitly clears the API-side value (whole-page capture resumes); omitting the key leaves it unmanaged. Also valid per test. |
+| `options.screenshotExclusions` | string | No | Comma-separated CSS selectors hidden before the final screenshot. Empty/omitted semantics as for `screenshotTarget`. Also valid per test. |
 | `schedule` | object | No | Suite schedule configuration (write-only). |
 | `schedule.enabled` | boolean | No | Enables the schedule. |
 | `schedule.interval` | string | No | Schedule interval, such as `daily`. |
