@@ -12,6 +12,7 @@
 - [AWS Route53 DNS](AWS-Route53-DNS)
 - [AWS WAF](AWS-WAF)
 - [Elasticsearch](Elasticsearch)
+- [GCP Cloud Function](GCP-Cloud-Function)
 - [GCP Cloud Run](GCP-Cloud-Run)
 - [GCP Cloud Scheduler](GCP-Cloud-Scheduler)
 - [GCP Firebase Realtime Database (`gcp-firebase-rtdb`)](GCP-Firebase-Realtime-Database-gcp-firebase-rtdb)

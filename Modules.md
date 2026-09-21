@@ -9,6 +9,7 @@ Configuration references available for Rabbit Automation Action.
 - [AWS Route53 DNS](AWS-Route53-DNS) - Manages Route53 hosted zones, DNS records, and optional domain registration.
 - [AWS WAF](AWS-WAF) - Creates an AWS WAFv2 Web ACL with managed rules, custom rule groups, and custom rules.
 - [Elasticsearch](Elasticsearch) - Provisions a managed Elasticsearch cluster and declares its schema - indices, aliases, index templates - plus least-privilege API keys for each consumer, all from one service entry.
+- [GCP Cloud Function](GCP-Cloud-Function) - Creates a Cloud Function (gen2) from a source directory, with scaling, secrets, and invoker IAM.
 - [GCP Cloud Run](GCP-Cloud-Run) - Creates a Cloud Run v2 service with scaling, secrets, and invoker IAM.
 - [GCP Cloud Scheduler](GCP-Cloud-Scheduler) - Manages [Cloud Scheduler](https://cloud.google.com/scheduler/docs) HTTP cron jobs via Terraform.
 - [GCP Firebase Realtime Database (`gcp-firebase-rtdb`)](GCP-Firebase-Realtime-Database-gcp-firebase-rtdb) - Creates Firebase Realtime Database instances in a GCP project. Supports
