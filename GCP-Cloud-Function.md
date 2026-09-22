@@ -8,15 +8,15 @@ Use this module when a Rabbit service needs a small HTTP endpoint that belongs i
 
 - Source directory zipped and deployed by Terraform; source changes redeploy automatically via a content hash in the archive object name.
 - Runtime, entry point, build-time environment variables, scaling, memory/CPU, timeout, and concurrency configuration.
-- Environment variables, with Secret Manager-backed values via `secret_env`.
+- Environment variables, with Secret Manager-backed values via `secret_env`; an explicitly configured `service_account` is automatically granted `roles/secretmanager.secretAccessor` on exactly those secrets.
 - `roles/run.invoker` grants via the `invokers` list, applied to the function's underlying Cloud Run service (gen2 invocations are authorized there, not on the function's own IAM policy).
 - Ingress restriction and dedicated runtime service account.
 
 ## Prerequisites
 
-- GCP credentials with permission to manage Cloud Functions, Cloud Storage, and service IAM (`roles/cloudfunctions.admin`, `roles/storage.admin`, `roles/run.admin`, `roles/iam.serviceAccountUser`).
+- GCP credentials with permission to manage Cloud Functions, Cloud Storage, and service IAM (`roles/cloudfunctions.admin`, `roles/storage.admin`, `roles/run.admin`, `roles/iam.serviceAccountUser`). With `secret_env` and a configured `service_account`, the automatic per-secret grants also require `roles/secretmanager.admin`.
 - The `cloudfunctions.googleapis.com`, `cloudbuild.googleapis.com`, `run.googleapis.com`, and `artifactregistry.googleapis.com` APIs enabled on the project (enabled automatically via `google_api_name` and `google_api_names`).
-- For `secret_env`: the runtime service account needs `roles/secretmanager.secretAccessor` on the referenced secrets (when `service_account` is unset, that is the project's compute default SA).
+- For `secret_env`: when `service_account` is set, the module grants it `roles/secretmanager.secretAccessor` on exactly the referenced secrets. When it is unset (compute default SA), grant access yourself.
 
 ## Important Notes
 
