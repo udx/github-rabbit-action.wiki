@@ -29,7 +29,7 @@ services:
   - name: "GCP Storage"
     module: "gcp-storage"
     id: "storage-bucket"
-    deployment_order: 25
+    deployment_order: 14
     configurations:
       bucket_name: "my-project-media"
       region: "US"
