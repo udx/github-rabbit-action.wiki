@@ -25,7 +25,7 @@ Configuration references available for Rabbit Automation Action.
 - [GCP Service Account](GCP-Service-Account) - Creates GCP service accounts with role bindings and custom roles.
 - [GCP SQL Instance](GCP-SQL-Instance) - Creates a Cloud SQL MySQL instance with databases, users, and secrets.
 - [GCP Static IP](GCP-Static-IP) - Creates regional and global static IP addresses in GCP.
-- [GCP Storage](GCP-Storage) - Creates a Google Cloud Storage bucket with configurable lifecycle rules and versioning.
+- [GCP Storage](GCP-Storage) - Creates a Google Cloud Storage bucket with configurable lifecycle rules, CORS, website hosting, autoclass, and versioning.
 - [Ghost Inspector Sync](Ghost-Inspector-Sync) - Syncs Ghost Inspector test suites, tests, and variables from Rabbit configuration.
 - [K8s Access](K8s-Access) - Provisions a Kubernetes namespace with service account, RBAC, CRD discovery, and kubeconfig stored in Secret Manager.
 - [K8s ARC Controller](K8s-ARC-Controller) - Installs GitHub's Actions Runner Controller into the Rabbit cluster.
