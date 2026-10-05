@@ -268,9 +268,9 @@ Map of ordered cache behaviors. Each entry supports the fields below.
 | `<behavior>.cached_methods` | array[string] | Yes | HTTP methods CloudFront caches for this behavior. |
 | `<behavior>.compress` | boolean | Yes | Enables CloudFront compression for this behavior. |
 | `<behavior>.cache_policy_id` | string | Conditional | Cache policy ID. Used unless a non-empty `cache_policy_name` resolves to a custom policy created by this module. |
-| `<behavior>.cache_policy_name` | string | Yes | Name of a custom cache policy created by this module. Use an empty string when selecting by `cache_policy_id`. |
+| `<behavior>.cache_policy_name` | string | No | Name of a custom cache policy created by this module. Empty or omitted selects by `cache_policy_id`. |
 | `<behavior>.origin_request_policy_id` | string | Conditional | Origin request policy ID. Used unless a non-empty `origin_request_policy_name` resolves to a custom policy created by this module. |
-| `<behavior>.origin_request_policy_name` | string | Yes | Name of a custom origin request policy created by this module. Use an empty string when selecting by `origin_request_policy_id`. |
+| `<behavior>.origin_request_policy_name` | string | No | Name of a custom origin request policy created by this module. Empty or omitted selects by `origin_request_policy_id`. |
 | `<behavior>.lambda_function_associations` | map[lambda_association] | No | Behavior-specific Lambda@Edge associations. |
 | `<behavior>.cloudfront_function_associations` | map[function_association] | No | Behavior-specific CloudFront Function associations. |
 
