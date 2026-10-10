@@ -27,6 +27,7 @@ Configuration references available for Rabbit Automation Action.
 - [GCP Static IP](GCP-Static-IP) - Creates regional and global static IP addresses in GCP.
 - [GCP Storage](GCP-Storage) - Creates a Google Cloud Storage bucket with configurable lifecycle rules, CORS, website hosting, autoclass, and versioning.
 - [Ghost Inspector Sync](Ghost-Inspector-Sync) - Syncs Ghost Inspector test suites, tests, and variables from Rabbit configuration.
+- [Imgix Source](Imgix-Source) - Manages an [Imgix](https://imgix.com) source (GCS origin) through the [udx/imgix](https://github.com/udx/terraform-provider-imgix) Terraform/OpenTofu provider, so image CDN configuration is real managed state: drift shows in plan output, and existing sources are adopted by ID instead of duplicated.
 - [K8s Access](K8s-Access) - Provisions a Kubernetes namespace with service account, RBAC, CRD discovery, and kubeconfig stored in Secret Manager.
 - [K8s ARC Controller](K8s-ARC-Controller) - Installs GitHub's Actions Runner Controller into the Rabbit cluster.
 - [K8s ARC Runner](K8s-ARC-Runner) - Deploys a per-tenant GitHub Actions runner scale set into the Rabbit cluster via Actions Runner Controller.

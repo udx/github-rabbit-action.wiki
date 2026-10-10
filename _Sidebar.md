@@ -30,6 +30,7 @@
 - [GCP Static IP](GCP-Static-IP)
 - [GCP Storage](GCP-Storage)
 - [Ghost Inspector Sync](Ghost-Inspector-Sync)
+- [Imgix Source](Imgix-Source)
 - [K8s Access](K8s-Access)
 - [K8s ARC Controller](K8s-ARC-Controller)
 - [K8s ARC Runner](K8s-ARC-Runner)
