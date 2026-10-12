@@ -96,7 +96,7 @@ configurations:
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `imgix_api_key` | string | Yes | Imgix API key or GCP Secret Manager path. Needs the Sources permission. |
+| `imgix_api_key` | string | Yes | Imgix API key or GCP Secret Manager path (`projects/<project-id-or-number>/secrets/<name>`). Needs the Sources permission. |
 | `source_id` | string | No | Existing source ID to adopt via declarative import. When empty, a new source is created; subdomain conflicts fail with the API's error instead of silently adopting. |
 | `name` | string | Yes | Display name of the source. |
 | `enabled` | boolean | No | Whether the source serves traffic; omit to preserve the remote value. |
