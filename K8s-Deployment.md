@@ -7,7 +7,7 @@ Use this module when a Rabbit service needs a Deployment with full control over 
 ## Supported Features
 
 - Deployment creation from a standard Kubernetes manifest.
-- Replica count configuration.
+- Initial replica count. After creation the replica count is owned by the HorizontalPodAutoscaler (k8s-hpa module); the module ignores replica drift, so resize a running deployment through k8s-hpa `minReplicas` / `maxReplicas`, not by editing `replicas` here.
 - Rolling update strategy with configurable surge and unavailability.
 - Init containers and sidecar containers.
 - Volume mounts and volume definitions.
