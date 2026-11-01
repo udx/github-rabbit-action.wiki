@@ -154,3 +154,7 @@ records:
 | `zip_code` | string | Yes | Postal code. |
 | `phone_number` | string | Yes | Phone number in Route53 format, such as `+1.5551234567`. |
 | `email` | string | Yes | Registrant email address. |
+
+### Long TXT values
+
+Each item in `value` is one TXT resource record. Long values such as 2048-bit DKIM public keys are split into adjacent quoted character strings within that record; they must not become separate TXT records. Supply the complete, unquoted value and let the module insert the character-string boundaries. Multiple list items remain independent TXT records (for example SPF and site verification). If an older configuration manually split one key across list items, combine those fragments first. Reapplying a complete long value repairs previously separated chunks; review the DNS plan before applying.
