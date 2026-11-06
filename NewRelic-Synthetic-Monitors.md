@@ -108,3 +108,5 @@ configurations:
 | `locations` | array[string] | Yes | NewRelic public minion locations. |
 | `verify_ssl` | boolean | No | Verifies SSL certificates. Defaults to `true`. |
 | `custom_headers` | map[string] | No | Custom HTTP headers. Values can be GCP Secret Manager paths. |
+| `critical_threshold_duration` | number | No | Seconds the failure condition must hold before an issue opens. Must be a multiple of 60 between 60 and 86400. Defaults to `60`. |
+| `critical_threshold_occurrences` | string | No | `all` requires every data point in the duration to fail (sustained failure). `at_least_once` opens on any failed data point. Defaults to `at_least_once`. |
