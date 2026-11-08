@@ -12,6 +12,7 @@ Use this module when a repository's workflows need to run inside the Rabbit comp
 - Granular, reviewable Secret Manager access grants (empty by default).
 - GitHub App authentication materialized from Secret Manager (no PATs).
 - Ephemeral runners with configurable min/max scaling and pod resources.
+- Upstream `latest` runner image with always-pull behavior by default; fresh pods pick up current agent releases. Repositories can pin `runner_image`, but then own GitHub's required update cadence.
 
 ## Prerequisites
 
